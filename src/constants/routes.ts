@@ -16,6 +16,7 @@ export const ROUTES = {
   TOOLS_MARKDOWN: '/tools/markdown',
   TOOLS_BASE64: '/tools/base64',
   TOOLS_CODE_REVIEW: '/tools/code-review',
+  TOOLS_HTTP_CLIENT: '/tools/http-client',
 } as const;
 
 export type RoutePath = (typeof ROUTES)[keyof typeof ROUTES];

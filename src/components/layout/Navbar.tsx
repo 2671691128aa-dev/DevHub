@@ -1,4 +1,4 @@
-import { useState, useEffect, useRef } from 'react';
+import { useState, useEffect } from 'react';
 import { Link, useLocation } from 'react-router-dom';
 import { Search, Github, Terminal, Menu, X, Sun, Moon, LogIn } from 'lucide-react';
 import { SignInButton, UserButton } from '@clerk/react';
@@ -23,45 +23,27 @@ export function Navbar() {
   const avatarType = useUserStore((s) => s.profile.avatarType);
   const { isLoaded, isSignedIn } = useAuth();
   const [mobileOpen, setMobileOpen] = useState(false);
-  const [hidden, setHidden] = useState(false);
-  const lastScrollY = useRef(0);
 
+  // Close the compact menu after route or query navigation.
   useEffect(() => {
-    const handleScroll = () => {
-      const currentY = window.scrollY;
-      // 下滑超过 10px 且向下滑动 → 隐藏
-      if (currentY > lastScrollY.current && currentY > 56) {
-        setHidden(true);
-      }
-      // 上滑超过 10px → 显示
-      if (lastScrollY.current - currentY > 10) {
-        setHidden(false);
-      }
-      lastScrollY.current = currentY;
-    };
-
-    window.addEventListener('scroll', handleScroll, { passive: true });
-    return () => window.removeEventListener('scroll', handleScroll);
-  }, []);
-
-  // 路由切换时始终显示
-  useEffect(() => {
-    setHidden(false);
-  }, [location.pathname]);
+    setMobileOpen(false);
+  }, [location.pathname, location.search]);
 
   return (
     <header
-      className={cn(
-        'sticky top-0 z-50 border-b border-border backdrop-blur-xl transition-transform duration-300',
-        hidden && 'translate-y-[-100%]',
-      )}
+      className="sticky top-0 z-50 border-b border-border backdrop-blur-xl"
       style={{ backgroundColor: 'var(--bg-primary-90)' }}
     >
-      <nav className="mx-auto flex h-14 max-w-7xl items-center justify-between px-6">
+      <nav
+        aria-label="主导航"
+        className="mx-auto flex h-14 max-w-7xl items-center justify-between px-4 sm:px-6 lg:px-8"
+      >
         {/* Logo */}
         <Link to="/" className="flex items-center gap-2 font-semibold text-text-primary">
-          <Terminal className="h-5 w-5 text-accent" />
-          <span>DevHub</span>
+          <span className="shadow-accent/20 flex h-8 w-8 items-center justify-center rounded-lg bg-accent text-white shadow-sm">
+            <Terminal aria-hidden="true" className="h-4 w-4" />
+          </span>
+          <span className="text-[15px] font-semibold tracking-tight">DevHub</span>
         </Link>
 
         {/* Nav Links - desktop */}
@@ -72,10 +54,17 @@ export function Navbar() {
               to={link.path}
               className={cn(
                 'rounded-md px-3 py-1.5 text-sm font-medium transition-colors',
-                location.pathname === link.path
+                location.pathname === link.path ||
+                  (link.path === ROUTES.TOOLS && location.pathname.startsWith(`${ROUTES.TOOLS}/`))
                   ? 'bg-bg-tertiary text-text-primary'
                   : 'text-text-secondary hover:bg-bg-secondary hover:text-text-primary',
               )}
+              aria-current={
+                location.pathname === link.path ||
+                (link.path === ROUTES.TOOLS && location.pathname.startsWith(`${ROUTES.TOOLS}/`))
+                  ? 'page'
+                  : undefined
+              }
             >
               {link.label}
             </Link>
@@ -86,6 +75,8 @@ export function Navbar() {
         <div className="flex items-center gap-2">
           <button
             onClick={openCommandPalette}
+            type="button"
+            aria-label="打开工具搜索"
             className="flex h-8 items-center gap-2 rounded-md border border-border bg-bg-secondary px-3 text-sm text-text-muted transition-colors hover:border-border-hover hover:text-text-secondary"
           >
             <Search className="h-3.5 w-3.5" />
@@ -96,6 +87,8 @@ export function Navbar() {
           </button>
           <button
             onClick={toggleTheme}
+            type="button"
+            aria-label={theme === 'dark' ? '切换到亮色模式' : '切换到深色模式'}
             className="flex h-8 w-8 items-center justify-center rounded-md text-text-secondary transition-colors hover:bg-bg-tertiary hover:text-text-primary"
             title={theme === 'dark' ? '切换到亮色模式' : '切换到深色模式'}
           >
@@ -136,6 +129,7 @@ export function Navbar() {
             href={EXTERNAL_LINKS.GITHUB}
             target="_blank"
             rel="noopener noreferrer"
+            aria-label="DevHub GitHub 仓库"
             className="hidden h-8 w-8 items-center justify-center rounded-md text-text-secondary transition-colors hover:bg-bg-tertiary hover:text-text-primary sm:flex"
           >
             <Github className="h-4 w-4" />
@@ -143,6 +137,10 @@ export function Navbar() {
           {/* Mobile menu toggle */}
           <button
             onClick={() => setMobileOpen(!mobileOpen)}
+            type="button"
+            aria-label={mobileOpen ? '关闭导航菜单' : '打开导航菜单'}
+            aria-expanded={mobileOpen}
+            aria-controls="mobile-navigation"
             className="flex h-8 w-8 items-center justify-center rounded-md text-text-secondary transition-colors hover:bg-bg-tertiary hover:text-text-primary sm:hidden"
           >
             {mobileOpen ? <X className="h-4 w-4" /> : <Menu className="h-4 w-4" />}
@@ -151,25 +149,33 @@ export function Navbar() {
       </nav>
 
       {/* Mobile menu */}
-      {mobileOpen && (
-        <div className="space-y-1 border-t border-border bg-bg-primary px-6 py-3 sm:hidden">
-          {navLinks.map((link) => (
-            <Link
-              key={link.path}
-              to={link.path}
-              onClick={() => setMobileOpen(false)}
-              className={cn(
-                'block rounded-md px-3 py-2 text-sm font-medium transition-colors',
-                location.pathname === link.path
-                  ? 'bg-bg-tertiary text-text-primary'
-                  : 'text-text-secondary hover:bg-bg-secondary hover:text-text-primary',
-              )}
-            >
-              {link.label}
-            </Link>
-          ))}
-        </div>
-      )}
+      <div
+        id="mobile-navigation"
+        hidden={!mobileOpen}
+        className="space-y-1 border-t border-border bg-bg-primary px-4 py-3 sm:hidden"
+      >
+        {navLinks.map((link) => (
+          <Link
+            key={link.path}
+            to={link.path}
+            onClick={() => setMobileOpen(false)}
+            className={cn(
+              'block rounded-md px-3 py-2 text-sm font-medium transition-colors',
+              location.pathname === link.path
+                ? 'bg-bg-tertiary text-text-primary'
+                : 'text-text-secondary hover:bg-bg-secondary hover:text-text-primary',
+            )}
+            aria-current={
+              location.pathname === link.path ||
+              (link.path === ROUTES.TOOLS && location.pathname.startsWith(`${ROUTES.TOOLS}/`))
+                ? 'page'
+                : undefined
+            }
+          >
+            {link.label}
+          </Link>
+        ))}
+      </div>
     </header>
   );
 }

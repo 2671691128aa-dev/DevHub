@@ -4,40 +4,40 @@
 
 /* Light theme (default) */
 :root {
-  --bg-primary: #fafafb;
-  --bg-secondary: #f0f0f3;
-  --bg-tertiary: #e2e2e8;
-  --text-primary: #111114;
-  --text-secondary: #4a4a5a;
-  --text-muted: #8e8e9e;
-  --accent: #6366f1;
-  --accent-hover: #4f46e5;
-  --accent-glow: rgba(99, 102, 241, 0.12);
+  --bg-primary: #f7f7fa;
+  --bg-secondary: #ffffff;
+  --bg-tertiary: #eeedf4;
+  --text-primary: #191923;
+  --text-secondary: #555568;
+  --text-muted: #77778a;
+  --accent: #6258d7;
+  --accent-hover: #5046bf;
+  --accent-glow: rgba(98, 88, 215, 0.12);
   --success: #10b981;
   --warning: #f59e0b;
   --error: #ef4444;
-  --border: #e5e5ea;
-  --border-hover: #d1d1d8;
-  --bg-primary-90: rgba(250, 250, 251, 0.92);
+  --border: #e5e4ec;
+  --border-hover: #cfcedc;
+  --bg-primary-90: rgba(247, 247, 250, 0.92);
 }
 
 /* Dark theme */
 .dark {
-  --bg-primary: #0c0c10;
-  --bg-secondary: #16161c;
-  --bg-tertiary: #222230;
-  --text-primary: #f0f0f4;
-  --text-secondary: #9e9eb0;
-  --text-muted: #6b6b80;
-  --accent: #818cf8;
-  --accent-hover: #a5b4fc;
-  --accent-glow: rgba(129, 140, 248, 0.15);
+  --bg-primary: #101015;
+  --bg-secondary: #181820;
+  --bg-tertiary: #22222d;
+  --text-primary: #f2f1f8;
+  --text-secondary: #b3b1c2;
+  --text-muted: #858397;
+  --accent: #6d63e6;
+  --accent-hover: #7b71ef;
+  --accent-glow: rgba(109, 99, 230, 0.2);
   --success: #34d399;
   --warning: #fbbf24;
   --error: #f87171;
-  --border: #2a2a38;
-  --border-hover: #3a3a4a;
-  --bg-primary-90: rgba(12, 12, 16, 0.92);
+  --border: #2d2d3a;
+  --border-hover: #414151;
+  --bg-primary-90: rgba(16, 16, 21, 0.92);
 }
 
 body {
@@ -45,12 +45,39 @@ body {
   background-color: var(--bg-primary);
   color: var(--text-primary);
   font-family:
-    'Inter',
-    system-ui,
+    ui-sans-serif,
+    'Segoe UI',
     -apple-system,
+    BlinkMacSystemFont,
     sans-serif;
   -webkit-font-smoothing: antialiased;
   -moz-osx-font-smoothing: grayscale;
+}
+
+::selection {
+  color: #fff;
+  background: var(--accent);
+}
+
+:focus-visible {
+  outline: 2px solid var(--accent);
+  outline-offset: 3px;
+}
+
+input[type='search']::-webkit-search-cancel-button {
+  appearance: none;
+  -webkit-appearance: none;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    scroll-behavior: auto !important;
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+  }
 }
 
 code,

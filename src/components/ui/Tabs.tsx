@@ -13,9 +13,11 @@ function Tabs({ tabs, activeId, onChange, className }: TabsProps) {
       {tabs.map((tab) => (
         <button
           key={tab.id}
+          type="button"
           onClick={() => onChange(tab.id)}
+          aria-pressed={activeId === tab.id}
           className={cn(
-            'relative px-4 py-2.5 text-sm font-medium outline-none transition-colors',
+            'relative shrink-0 rounded-t-md px-4 py-2.5 text-sm font-medium outline-none transition-colors focus-visible:ring-2 focus-visible:ring-accent focus-visible:ring-offset-2 focus-visible:ring-offset-bg-primary',
             activeId === tab.id ? 'text-text-primary' : 'text-text-muted hover:text-text-secondary',
           )}
         >

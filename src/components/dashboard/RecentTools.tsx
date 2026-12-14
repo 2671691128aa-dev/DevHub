@@ -3,6 +3,7 @@ import { Link } from 'react-router-dom';
 import { motion } from 'framer-motion';
 import { Clock, ArrowRight } from 'lucide-react';
 import { Card } from '@/components/ui/Card';
+import { ROUTES } from '@/constants';
 import { tools, iconMap } from '@/data';
 import { useHistoryStore } from '@/store/useHistoryStore';
 import type { LucideIcon } from 'lucide-react';
@@ -44,13 +45,19 @@ export function RecentTools() {
 
   if (recentTools.length === 0) {
     return (
-      <Card>
+      <Card className="!p-4">
         <div className="flex flex-col items-center justify-center py-6 text-center">
           <div className="flex h-10 w-10 items-center justify-center rounded-xl bg-bg-tertiary text-text-muted">
             <Clock className="h-5 w-5" />
           </div>
           <h3 className="mt-3 text-sm font-medium text-text-primary">暂无使用记录</h3>
           <p className="mt-1 text-xs text-text-muted">开始使用工具，记录将出现在这里</p>
+          <Link
+            to={ROUTES.TOOLS}
+            className="hover:bg-accent/5 mt-4 inline-flex items-center gap-1 rounded-md px-3 py-2 text-xs font-medium text-accent transition-colors focus-visible:outline-offset-0"
+          >
+            浏览可用工具 <ArrowRight aria-hidden="true" className="h-3.5 w-3.5" />
+          </Link>
         </div>
       </Card>
     );
@@ -73,7 +80,7 @@ export function RecentTools() {
             >
               <Link
                 to={tool.route}
-                className="flex items-center gap-3 rounded-lg px-3 py-2 transition-colors hover:bg-bg-tertiary"
+                className="flex items-center gap-3 rounded-lg px-3 py-2 transition-colors hover:bg-bg-tertiary focus-visible:outline-offset-0"
               >
                 <div className="bg-accent/10 flex h-8 w-8 items-center justify-center rounded-lg text-accent">
                   <Icon className="h-4 w-4" />

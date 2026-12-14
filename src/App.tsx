@@ -1,6 +1,7 @@
 import { BrowserRouter, Routes, Route } from 'react-router-dom';
 import { lazy, Suspense } from 'react';
 import { ErrorBoundary } from 'react-error-boundary';
+import { MotionConfig } from 'framer-motion';
 import { PageLayout } from '@/components/layout/PageLayout';
 import { CommandPalette } from '@/components/shared/CommandPalette';
 import { ErrorFallback } from '@/components/shared/ErrorFallback';
@@ -33,6 +34,9 @@ const Base64Page = lazy(() =>
 const CodeReviewPage = lazy(() =>
   import('@/pages/tools/CodeReviewPage').then((m) => ({ default: m.CodeReviewPage })),
 );
+const HttpClientPage = lazy(() =>
+  import('@/pages/tools/HttpClientPage').then((m) => ({ default: m.HttpClientPage })),
+);
 const AboutPage = lazy(() => import('@/pages/AboutPage').then((m) => ({ default: m.AboutPage })));
 const ProfilePage = lazy(() =>
   import('@/pages/ProfilePage').then((m) => ({ default: m.ProfilePage })),
@@ -55,6 +59,7 @@ function AppContent() {
           <Route path={ROUTES.TOOLS_MARKDOWN} element={<MarkdownEditorPage />} />
           <Route path={ROUTES.TOOLS_BASE64} element={<Base64Page />} />
           <Route path={ROUTES.TOOLS_CODE_REVIEW} element={<CodeReviewPage />} />
+          <Route path={ROUTES.TOOLS_HTTP_CLIENT} element={<HttpClientPage />} />
           <Route path={ROUTES.ABOUT} element={<AboutPage />} />
           <Route path={ROUTES.PROFILE} element={<ProfilePage />} />
           <Route path="*" element={<NotFoundPage />} />
@@ -67,22 +72,24 @@ function AppContent() {
 
 function App() {
   return (
-    <ErrorBoundary
-      FallbackComponent={(props) => <ErrorFallback {...props} variant="page" />}
-      onError={(error, info) => reportError(error, info.componentStack ?? undefined)}
-    >
-      <BrowserRouter>
-        <PageLayout>
-          <ErrorBoundary
-            FallbackComponent={(props) => <ErrorFallback {...props} variant="section" />}
-            onError={(error, info) => reportError(error, info.componentStack ?? undefined)}
-          >
-            <AppContent />
-          </ErrorBoundary>
-        </PageLayout>
-      </BrowserRouter>
-      <ToastProvider />
-    </ErrorBoundary>
+    <MotionConfig reducedMotion="user">
+      <ErrorBoundary
+        FallbackComponent={(props) => <ErrorFallback {...props} variant="page" />}
+        onError={(error, info) => reportError(error, info.componentStack ?? undefined)}
+      >
+        <BrowserRouter>
+          <PageLayout>
+            <ErrorBoundary
+              FallbackComponent={(props) => <ErrorFallback {...props} variant="section" />}
+              onError={(error, info) => reportError(error, info.componentStack ?? undefined)}
+            >
+              <AppContent />
+            </ErrorBoundary>
+          </PageLayout>
+        </BrowserRouter>
+        <ToastProvider />
+      </ErrorBoundary>
+    </MotionConfig>
   );
 }
 

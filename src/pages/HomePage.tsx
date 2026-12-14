@@ -1,159 +1,142 @@
 import { Link } from 'react-router-dom';
-import { motion } from 'framer-motion';
-import { Code2, Bot, FileText, Globe, ArrowRight, Sparkles } from 'lucide-react';
-import { Card } from '@/components/ui/Card';
-import { Button } from '@/components/ui/Button';
+import { ArrowRight, Bot, Command, Sparkles } from 'lucide-react';
 import { ToolCard } from '@/components/shared/ToolCard';
-import { tools, categories, iconMap } from '@/data';
+import { tools, iconMap } from '@/data';
 import { ROUTES, EXTERNAL_LINKS } from '@/constants';
-import { WelcomeCard } from '@/components/dashboard/WelcomeCard';
 import { StatsGrid } from '@/components/dashboard/StatsGrid';
 import { RecentTools } from '@/components/dashboard/RecentTools';
 import { QuickActions } from '@/components/dashboard/QuickActions';
-import GradientText from '@/components/GradientText';
-import SpotlightCard from '@/components/SpotlightCard';
-import AnimatedContent from '@/components/AnimatedContent';
 import type { LucideIcon } from 'lucide-react';
 
-const categoryIcons: Record<string, LucideIcon> = {
-  developer: Code2,
-  ai: Bot,
-  document: FileText,
-  network: Globe,
-};
+const featuredToolIds = [
+  'ai-chat',
+  'code-review',
+  'json-formatter',
+  'regex-tester',
+  'markdown-editor',
+  'base64',
+];
+const featuredTools = featuredToolIds
+  .map((id) => tools.find((tool) => tool.id === id))
+  .filter((tool): tool is (typeof tools)[number] => Boolean(tool));
 
 export function HomePage() {
   return (
-    <div className="mx-auto max-w-7xl space-y-6 px-6 py-8">
-      {/* Hero + 核心工具 — 第一屏就是工具 */}
-      <motion.section
-        initial={{ opacity: 0, y: 16 }}
-        animate={{ opacity: 1, y: 0 }}
-        transition={{ duration: 0.3 }}
-      >
-        {/* Compact Welcome + Stats — 横向排列，不抢工具的主体位置 */}
-        <div className="mb-6 flex flex-col gap-4 lg:flex-row lg:items-stretch">
-          <WelcomeCard />
-          <div className="flex-1">
-            <StatsGrid />
+    <main className="mx-auto max-w-7xl space-y-10 px-4 py-8 sm:px-6 sm:py-10 lg:px-8">
+      <section className="grid gap-6 lg:grid-cols-[minmax(0,1.2fr)_minmax(300px,0.8fr)] lg:items-stretch">
+        <div className="flex flex-col justify-center py-2 lg:py-5">
+          <div className="border-accent/20 bg-accent/5 mb-4 inline-flex w-fit items-center gap-2 rounded-full border px-3 py-1.5 text-xs font-medium text-accent">
+            <Sparkles aria-hidden="true" className="h-3.5 w-3.5" />
+            面向开发者的 AI 工作台
           </div>
+          <h1 className="max-w-2xl text-3xl font-semibold leading-tight tracking-tight text-text-primary sm:text-4xl lg:text-[2.75rem]">
+            开发工作，从这里提速。
+          </h1>
+          <p className="mt-4 max-w-xl text-sm leading-6 text-text-secondary sm:text-base sm:leading-7">
+            把 AI 助手和常用开发工具放在同一个工作台，少切换窗口，多专注解决问题。
+          </p>
+          <div className="mt-6 flex flex-wrap items-center gap-3">
+            <Link
+              to={ROUTES.TOOLS_AI_CHAT}
+              className="inline-flex h-9 items-center justify-center gap-2 rounded-lg bg-accent px-4 text-sm font-medium text-white shadow-sm outline-none transition-all duration-150 hover:bg-accent-hover active:scale-[0.98] focus-visible:ring-2 focus-visible:ring-accent focus-visible:ring-offset-2 focus-visible:ring-offset-bg-primary"
+            >
+              <Bot aria-hidden="true" className="h-4 w-4" />
+              打开 AI 助手
+              <ArrowRight aria-hidden="true" className="h-4 w-4" />
+            </Link>
+            <Link
+              to={ROUTES.TOOLS}
+              className="inline-flex h-10 items-center rounded-lg px-4 text-sm font-medium text-text-secondary transition-colors hover:bg-bg-tertiary hover:text-text-primary focus-visible:outline-offset-2"
+            >
+              浏览全部工具
+            </Link>
+          </div>
+          <p className="mt-5 flex items-center gap-2 text-xs text-text-muted">
+            <Command aria-hidden="true" className="h-3.5 w-3.5" />
+            使用快捷键{' '}
+            <kbd className="rounded border border-border bg-bg-secondary px-1.5 py-0.5 font-mono text-[10px]">
+              ⌘ K
+            </kbd>{' '}
+            随时搜索工具
+          </p>
         </div>
 
-        {/* 核心工具 — 视觉主体 */}
-        <div className="flex items-center justify-between">
-          <div>
-            <GradientText
-              colors={['var(--text-primary)', 'var(--accent)', 'var(--text-primary)']}
-              animationSpeed={8}
-              className="text-lg font-semibold"
-            >
-              核心工具
-            </GradientText>
-            <p className="mt-0.5 text-sm text-text-muted">最受欢迎的开发工具</p>
-          </div>
-          <Link to={ROUTES.TOOLS}>
-            <Button variant="ghost" size="sm">
-              查看全部
-              <ArrowRight className="ml-1 h-3.5 w-3.5" />
-            </Button>
-          </Link>
-        </div>
-        <div className="mt-4 grid grid-cols-1 gap-4 sm:grid-cols-2 lg:grid-cols-3">
-          {tools.slice(0, 6).map((tool, i) => {
-            const Icon = iconMap[tool.icon] ?? Code2;
-            return (
-              <motion.div
-                key={tool.id}
-                initial={{ opacity: 0, y: 12 }}
-                animate={{ opacity: 1, y: 0 }}
-                transition={{ duration: 0.3, delay: 0.05 * i }}
-              >
-                <SpotlightCard>
-                  <ToolCard tool={tool} icon={Icon} />
-                </SpotlightCard>
-              </motion.div>
-            );
-          })}
-        </div>
-      </motion.section>
-
-      {/* 中间行：Recent Tools + Quick Actions */}
-      <div className="grid grid-cols-1 gap-4 lg:grid-cols-2">
-        <RecentTools />
-        <QuickActions />
-      </div>
-
-      {/* Categories */}
-      <AnimatedContent distance={60} duration={0.6}>
-      <motion.section
-        initial={{ opacity: 0, y: 16 }}
-        animate={{ opacity: 1, y: 0 }}
-        transition={{ duration: 0.3, delay: 0.3 }}
-      >
-        <div className="flex items-center justify-between">
-          <div>
-            <GradientText
-              colors={['var(--text-primary)', 'var(--accent)', 'var(--text-primary)']}
-              animationSpeed={8}
-              className="text-lg font-semibold"
-            >
-              工具分类
-            </GradientText>
-            <p className="mt-0.5 text-sm text-text-muted">按类别浏览开发工具</p>
-          </div>
-          <Link to={ROUTES.TOOLS}>
-            <Button variant="ghost" size="sm">
-              浏览全部
-              <ArrowRight className="ml-1 h-3.5 w-3.5" />
-            </Button>
-          </Link>
-        </div>
-        <div className="mt-4 grid grid-cols-1 gap-3 sm:grid-cols-2 lg:grid-cols-4">
-          {categories.map((cat, i) => {
-            const Icon = categoryIcons[cat.id] ?? Code2;
-            return (
-              <motion.div
-                key={cat.id}
-                initial={{ opacity: 0, y: 12 }}
-                animate={{ opacity: 1, y: 0 }}
-                transition={{ duration: 0.3, delay: 0.3 + i * 0.06 }}
-              >
-                <Link to={`${ROUTES.TOOLS}?category=${cat.id}`}>
-                  <Card hoverable className="gap-3 !p-4">
-                    <div
-                      className="flex h-9 w-9 items-center justify-center rounded-lg"
-                      style={{ backgroundColor: `${cat.color}15`, color: cat.color }}
-                    >
-                      <Icon className="h-4.5 w-4.5" />
-                    </div>
-                    <h3 className="text-sm font-semibold text-text-primary">{cat.name}</h3>
-                    <p className="line-clamp-2 text-xs text-text-muted">{cat.description}</p>
-                  </Card>
-                </Link>
-              </motion.div>
-            );
-          })}
-        </div>
-      </motion.section>
-      </AnimatedContent>
-      <footer className="border-t border-border pb-2 pt-6">
-        <div className="flex items-center justify-between text-xs text-text-muted">
-          <span>© 2026 DevHub. All rights reserved.</span>
-          <div className="flex items-center gap-3">
-            <a
-              href={EXTERNAL_LINKS.GITHUB}
-              target="_blank"
-              rel="noopener noreferrer"
-              className="transition-colors hover:text-text-secondary"
-            >
-              GitHub
-            </a>
-            <span className="flex items-center gap-1">
-              <Sparkles className="h-3 w-3" /> React + Vite + Tailwind
+        <Link
+          to={ROUTES.TOOLS_AI_CHAT}
+          className="hover:border-accent/40 group relative flex min-h-56 flex-col justify-between overflow-hidden rounded-2xl border border-border bg-bg-secondary p-6 transition-colors sm:p-7"
+        >
+          <div
+            aria-hidden="true"
+            className="bg-accent/10 pointer-events-none absolute -right-12 -top-16 h-48 w-48 rounded-full blur-3xl transition-transform duration-500 group-hover:scale-125"
+          />
+          <div className="relative flex items-start justify-between gap-4">
+            <div className="bg-accent/10 flex h-11 w-11 items-center justify-center rounded-xl text-accent">
+              <Bot aria-hidden="true" className="h-5 w-5" />
+            </div>
+            <span className="bg-bg-primary/70 rounded-full border border-border px-2.5 py-1 text-[11px] text-text-muted">
+              多模型 · Agent 工具调用
             </span>
           </div>
+          <div className="relative mt-10">
+            <p className="text-xs font-medium text-accent">AI 开发助手</p>
+            <h2 className="mt-1 text-xl font-semibold tracking-tight text-text-primary">
+              从问题到可执行的下一步
+            </h2>
+            <div className="mt-4 flex items-center gap-2 text-sm font-medium text-text-secondary transition-colors group-hover:text-accent">
+              开始对话{' '}
+              <ArrowRight
+                aria-hidden="true"
+                className="h-4 w-4 transition-transform group-hover:translate-x-1"
+              />
+            </div>
+          </div>
+        </Link>
+      </section>
+
+      <section aria-label="使用概览">
+        <StatsGrid />
+      </section>
+
+      <section>
+        <div className="mb-5 flex items-end justify-between gap-4">
+          <div>
+            <p className="text-xs font-semibold tracking-wide text-accent">DEVHUB TOOLKIT</p>
+            <h2 className="mt-1 text-xl font-semibold tracking-tight text-text-primary">
+              常用工具
+            </h2>
+            <p className="mt-1 text-sm text-text-muted">从 AI 代码审查到日常数据处理，按需打开。</p>
+          </div>
+          <Link
+            to={ROUTES.TOOLS}
+            className="inline-flex shrink-0 items-center gap-1 text-sm font-medium text-text-secondary transition-colors hover:text-accent"
+          >
+            全部工具 <ArrowRight aria-hidden="true" className="h-4 w-4" />
+          </Link>
         </div>
+        <div className="grid grid-cols-1 gap-3 sm:grid-cols-2 lg:grid-cols-3">
+          {featuredTools.map((tool) => {
+            const Icon = (iconMap[tool.icon] ?? Bot) as LucideIcon;
+            return <ToolCard key={tool.id} tool={tool} icon={Icon} />;
+          })}
+        </div>
+      </section>
+
+      <section className="grid gap-4 lg:grid-cols-2">
+        <RecentTools />
+        <QuickActions />
+      </section>
+
+      <footer className="flex flex-col gap-3 border-t border-border pt-5 text-xs text-text-muted sm:flex-row sm:items-center sm:justify-between">
+        <span>© 2026 DevHub</span>
+        <a
+          href={EXTERNAL_LINKS.GITHUB}
+          target="_blank"
+          rel="noopener noreferrer"
+          className="w-fit transition-colors hover:text-text-primary"
+        >
+          在 GitHub 查看项目
+        </a>
       </footer>
-    </div>
+    </main>
   );
 }

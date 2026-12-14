@@ -55,7 +55,7 @@ export function QuickActions() {
         {actions.map((action, i) => {
           const Icon = action.icon;
           const content = (
-            <div className="flex flex-col items-center gap-2 rounded-lg p-3 text-center transition-colors hover:bg-bg-tertiary">
+            <div className="flex flex-col items-center gap-2 rounded-lg p-3 text-center transition-colors hover:bg-bg-tertiary active:scale-[0.98]">
               <div
                 className="flex h-9 w-9 items-center justify-center rounded-lg"
                 style={{ backgroundColor: `${action.color}15`, color: action.color }}
@@ -77,7 +77,9 @@ export function QuickActions() {
                 animate={{ opacity: 1, scale: 1 }}
                 transition={{ duration: 0.2, delay: i * 0.04 }}
               >
-                <Link to={action.to}>{content}</Link>
+                <Link to={action.to} className="block rounded-lg focus-visible:outline-offset-2">
+                  {content}
+                </Link>
               </motion.div>
             );
           }
@@ -89,7 +91,10 @@ export function QuickActions() {
               animate={{ opacity: 1, scale: 1 }}
               transition={{ duration: 0.2, delay: i * 0.04 }}
             >
-              <button onClick={action.action} className="w-full">
+              <button
+                onClick={action.action}
+                className="w-full rounded-lg focus-visible:outline-offset-2"
+              >
                 {content}
               </button>
             </motion.div>
